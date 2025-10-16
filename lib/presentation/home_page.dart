@@ -50,6 +50,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white70,
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
           SliverAppBar(
@@ -89,17 +90,15 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 },
               ),
             ],
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(48),
-                child: TabBar(
-                  controller: _tabController,
-                  isScrollable: true,
-                  indicatorColor: AppColors.maincolor,
-                  labelColor: AppColors.maincolor,
-                  unselectedLabelColor: Colors.white60,
-                  tabs: _tabs.map((t) => Tab(text: t)).toList(),
-                ),
-              ),
+            bottom: TabBar(
+              controller: _tabController,
+              isScrollable: true,
+              indicatorColor: AppColors.maincolor,
+              labelColor: AppColors.maincolor,
+              unselectedLabelColor: Colors.white60,
+              labelPadding: const EdgeInsets.only(left: 0, right: 16), // remove left padding
+              tabs: _tabs.map((t) => Tab(text: t)).toList(),
+            ),
           ),
         ],
         body: TabBarView(
